@@ -43,7 +43,6 @@ jobs:
         with:
           msystem: CLANG64
           release: false
-          update: true
           install: git patch
           pacboy: >-
             toolchain:p cmake:p ninja:p pkgconf:p python:p
