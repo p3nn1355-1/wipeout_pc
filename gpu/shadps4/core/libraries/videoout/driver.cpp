@@ -653,6 +653,14 @@ bool VideoOutDriver::SubmitFlip(VideoOutPort* port, s32 index, s64 flip_arg,
         port->flip_status.submit_tsc = Libraries::Kernel::sceKernelReadTsc();
 
 
+    // gow3: content-age log: one line per submitted flip on stderr (probe.log),
+    // same clock epoch as Gow3FrameLog, so present-minus-submit age is measurable.
+    {
+        const auto us = std::chrono::duration_cast<std::chrono::microseconds>(
+            std::chrono::steady_clock::now().time_since_epoch()).count();
+        fprintf(stderr, "SUBMIT %lld\n", (long long)us);
+    }
+
     // gow3: content-age log (outside the port lock): frame production time, same clock
     // epoch as Gow3FrameLog's steady_us, so present-minus-submit age is measurable.
     {
